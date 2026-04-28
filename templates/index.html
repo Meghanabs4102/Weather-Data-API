@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather App</title>
+</head>
+<body>
+  <span style="color: red; font-size: 24px;">Note: This is a demo app. For real weather data, please use a proper API.</span>
+  <br>
+  <div style="background-color: lightblue;  text-align: center;">
+  <h1>Weather Checker</h1>
+  <input id="city" placeholder="Enter city name" />
+  <button onclick="loadWeather()"  style="color: blueviolet;">Get Weather</button>
+
+  <pre id="result"></pre>
+
+  <script>
+    async function loadWeather() {
+      const city = document.getElementById("city").value;
+      if (!city) return;
+      try {
+        const res = await fetch(`/weather_summary/${encodeURIComponent(city)}`);
+        const data = await res.json();
+        document.getElementById("result").textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        document.getElementById("result").textContent = "Error: " + err;
+      }
+    }
+  </script>
+  </div>
+</body>
+</html>
